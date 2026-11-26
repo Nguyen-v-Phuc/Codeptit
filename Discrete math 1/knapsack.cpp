@@ -2,7 +2,7 @@
 using namespace std;
 #define ll long long
 
-int n, k;
+int n, k, cnt = 1;
 vector<ll> w(105), v(105);
 vector<int> choose(25), best(25);
 ll maxSum = -1;
@@ -13,10 +13,12 @@ void Try(int pos, ll cur_sum, ll cur_weight) {
         vector<int> path(choose.begin() + 1, choose.begin() + n + 1);
         if(cur_sum > maxSum) {
             maxSum = cur_sum;
+
             bestPick.clear();
             bestPick.push_back(path);
         }
         else if(cur_sum == maxSum) {
+            cnt++;
             bestPick.push_back(path);
         }
         return;
@@ -42,7 +44,7 @@ int main()
 
     Try(1, 0, 0);
 
-    cout << maxSum << "\n";
+    cout << maxSum << " " << cnt << "\n";
     // for(int i = 1; i <= n; i++) {
     //     cout << best[i] << " ";
     // }
