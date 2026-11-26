@@ -16,8 +16,8 @@ void Try(int i, int cur_cost)
         ll total = cur_cost + mat[choose[n]][1];
         if(total < min_cost) {
             min_cost = total;
-            for(int j = 1; j <= n; j++) {
-                best[j] = choose[j];
+            for(int j = 1; j <= n; j++) { // don't need this
+                best[j] = choose[j]; // don't need this
             }
             bestPath.clear();
             bestPath.push_back(path);
