@@ -10,7 +10,7 @@ bool vis[105];
 vector<vector<int>> bestPath;
 void Try(int i, int cur_cost)
 {
-    if(cur_cost > min_cost) return;
+    if(cur_cost >= min_cost) return;
     if(i > n) {
         vector<int> path(choose.begin() + 1, choose.begin() + n + 1);
         ll total = cur_cost + mat[choose[n]][1];
